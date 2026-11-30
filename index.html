@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GST Hampton Roads Networking Game Plan</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#1f2937;
+    --muted:#5b6473;
+    --line:#e5e7eb;
+    --accent:#1d4ed8;
+    --accent-2:#0f766e;
+    --accent-3:#7c3aed;
+    --soft:#eef4ff;
+    --soft-2:#ecfdf5;
+    --soft-3:#f5f3ff;
+    --gold:#b8860b;
+    --shadow:0 12px 36px rgba(31,41,55,.08);
+    --radius:18px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#f7f9fc 0%, #f2f5fa 100%);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:28px 20px 60px;
+  }
+  .hero{
+    background:linear-gradient(135deg,#102a43 0%, #173f6b 55%, #245f93 100%);
+    color:#fff;
+    border-radius:26px;
+    padding:34px 34px 26px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";
+    position:absolute;
+    right:-60px;
+    top:-40px;
+    width:220px;
+    height:220px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    padding:6px 10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    margin-bottom:14px;
+  }
+  h1{
+    margin:0 0 8px;
+    font-size:38px;
+    line-height:1.08;
+  }
+  .hero p{
+    margin:10px 0;
+    max-width:760px;
+    color:rgba(255,255,255,.92);
+    font-size:16px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:22px;
+    align-items:end;
+  }
+  .hero-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:20px;
+  }
+  .metric{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;
+    padding:14px 14px 12px;
+    backdrop-filter: blur(6px);
+  }
+  .metric .k{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:4px;
+  }
+  .metric .label{
+    font-size:13px;
+    color:rgba(255,255,255,.88);
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:290px minmax(0,1fr);
+    gap:22px;
+    margin-top:22px;
+    align-items:start;
+  }
+  .sidebar{
+    position:sticky;
+    top:18px;
+  }
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px;
+  }
+  .nav h3,
+  .panel h3{
+    margin:0 0 12px;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:#334155;
+  }
+  .nav a{
+    display:block;
+    padding:10px 12px;
+    border-radius:12px;
+    margin-bottom:6px;
+    color:#0f172a;
+    font-weight:600;
+  }
+  .nav a:hover{
+    background:var(--soft);
+    text-decoration:none;
+  }
+  .small{
+    font-size:13px;
+    color:var(--muted);
+  }
+  .content section{
+    margin-bottom:22px;
+  }
+  .section-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:24px;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin:0 0 8px;
+  }
+  .section-title h2{
+    margin:0;
+    font-size:26px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border-radius:999px;
+    background:var(--soft);
+    color:#1e3a8a;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+  }
+  .sub{
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  .goals{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .goal{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+    background:linear-gradient(180deg,#fff 0%,#fafcff 100%);
+  }
+  .goal .num{
+    font-size:28px;
+    font-weight:800;
+    color:#0f172a;
+  }
+  .goal .txt{
+    font-size:14px;
+    color:var(--muted);
+  }
+  .strategy-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:16px;
+  }
+  .mini{
+    padding:14px;
+    border-radius:16px;
+    background:#f8fafc;
+    border:1px solid var(--line);
+  }
+  .mini strong{ display:block; margin-bottom:4px; }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .org{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    background:#fff;
+  }
+  .org .tag{
+    display:inline-block;
+    margin-bottom:8px;
+    padding:5px 9px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.05em;
+    border-radius:999px;
+    color:#14532d;
+    background:var(--soft-2);
+    text-transform:uppercase;
+  }
+  .org h4{
+    margin:4px 0 8px;
+    font-size:20px;
+  }
+  .org p{
+    margin:0 0 10px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-weight:700;
+    font-size:13px;
+  }
+  .btn.primary{
+    background:var(--soft);
+    border-color:#dbe7ff;
+  }
+  .event-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .event{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    background:#fff;
+  }
+  .event-header{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:8px;
+  }
+  .event h4{
+    margin:0;
+    font-size:20px;
+  }
+  .badge{
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.04em;
+    padding:7px 10px;
+    border-radius:999px;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .b-golf{ background:#ecfdf5; color:#166534; }
+  .b-industry{ background:#eef4ff; color:#1d4ed8; }
+  .b-gala{ background:#fff8e6; color:#8a5a00; }
+  .b-social{ background:#f5f3ff; color:#6d28d9; }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    font-size:13px;
+    color:var(--muted);
+    margin:10px 0 12px;
+  }
+  .meta span strong{
+    color:#111827;
+  }
+  ul{
+    padding-left:18px;
+    margin:8px 0 0;
+  }
+  li{ margin-bottom:6px; }
+  .plan-columns{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .plan{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    background:#fff;
+  }
+  .plan h4{
+    margin:0 0 10px;
+    font-size:20px;
+  }
+  .plan .headline{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:12px;
+  }
+  .checklist{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .check{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    background:#fff;
+  }
+  .check h4{ margin:0 0 10px; font-size:18px; }
+  .check ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .check li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:10px;
+    color:#374151;
+  }
+  .box{
+    width:18px;
+    height:18px;
+    border:2px solid #cbd5e1;
+    border-radius:5px;
+    flex:0 0 18px;
+    margin-top:1px;
+    background:#fff;
+  }
+  .starter{
+    background:linear-gradient(180deg,#ffffff 0%, #f7fbff 100%);
+    border:1px solid #dbeafe;
+  }
+  .footer-note{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .disclosure{
+    border-top:1px dashed var(--line);
+    margin-top:16px;
+    padding-top:16px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  @media (max-width: 980px){
+    .hero-grid,
+    .layout,
+    .goals,
+    .cards,
+    .checklist,
+    .plan-columns,
+    .strategy-list{
+      grid-template-columns:1fr;
+    }
+    .hero-cards{
+      grid-template-columns:1fr 1fr;
+    }
+    .sidebar{
+      position:relative;
+      top:auto;
+    }
+  }
+  @media (max-width: 620px){
+    .hero{
+      padding:24px 20px;
+    }
+    h1{ font-size:30px; }
+    .hero-cards{
+      grid-template-columns:1fr;
+    }
+    .wrap{ padding:16px 12px 40px; }
+    .section-card{ padding:18px; }
+  }
+</style>
+<style>
+:root{--accent:#006fba;--soft:#eaf5ff;--ink:#172333;--muted:#526275;--line:#dce4ec;--shadow:0 6px 24px #1723330b;--radius:14px}body{background:#edf1f5}.wrap{max-width:1320px}.hero{background:linear-gradient(115deg,#070b12,#111b29 65%,#06375c);border-radius:18px;border-bottom:5px solid #008cdd;padding:32px}.hero-grid{grid-template-columns:1.4fr 1fr;align-items:center}.hero-cards{grid-template-columns:repeat(2,1fr);margin:0}.metric{border-radius:10px}.metric:nth-child(1){border-top:3px solid #54b88a}.metric:nth-child(2){border-top:3px solid #3cb5ff}.metric:nth-child(3){border-top:3px solid #aab9c8}.metric:nth-child(4){border-top:3px solid #e0bc70}.brand{display:flex;align-items:center;gap:15px;margin-bottom:24px}.brand img{width:110px;height:73px;object-fit:contain;background:#000;border-radius:6px}.brand strong{font-size:12px;letter-spacing:1.8px;color:#e1e7ee}.brand small{display:block;color:#80c9ff;letter-spacing:1.5px;font-size:10px;margin-top:4px}.eyebrow{background:transparent;padding:0;color:#a7d8fa}.layout{grid-template-columns:245px minmax(0,1fr)}.section-card{padding:25px}.nav a{font-size:13px;font-weight:600;border-left:3px solid #c6d2df;border-radius:4px}.nav a.industry{border-color:#0076c4}.nav a.golf{border-color:#238459}.nav a.galas{border-color:#b5822d}.nav a:hover{background:#e8f3ff}.road{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.road article{padding:17px;border:1px solid var(--line);border-top:4px solid #60758d;border-radius:10px;background:#f8fafc}.road article:nth-child(2){border-top-color:#0076c4;background:#f2f8ff}.road article:nth-child(3){border-top-color:#238459;background:#f1faf5}.road article:nth-child(4){border-top-color:#b5822d;background:#fffaf0}.road b{font-size:11px;letter-spacing:1px;color:#53667b}.road h3{margin:7px 0;font-size:19px}.road p{font-size:14px;margin:0 0 12px}.road label{font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.legend span{font-size:12px;padding:5px 10px;border-radius:5px;border-left:3px solid}.industry{--cat:#0076c4;--tint:#edf6ff}.golf{--cat:#238459;--tint:#eef8f2}.gala{--cat:#a87320;--tint:#fff7e8}.action{--cat:#64748b;--tint:#f2f5f8}.legend span,.goal{border-left-color:var(--cat);background:var(--tint)}.goal{border-left:4px solid var(--cat);border-radius:10px}.category{border-top:5px solid var(--cat)}.category .event{border-left:4px solid var(--cat);border-radius:10px}.category .pill{background:var(--tint);color:var(--cat)}.org{border-radius:10px}.org .tag{background:#eaf4ff;color:#075c99}.btn{border-radius:7px}.btn.primary{background:#eaf5ff}.check input,.road input{accent-color:#006fba;width:17px;height:17px}.section-card{scroll-margin-top:18px}.sidebar .panel{border-radius:12px} @media(max-width:980px){.layout,.hero-grid{grid-template-columns:1fr}.hero-cards{margin-top:16px}}@media(max-width:620px){.road{grid-template-columns:1fr}.hero{padding:20px}.brand img{width:80px;height:54px}.hero-cards{grid-template-columns:1fr 1fr}.section-card{padding:16px}}@media print{.sidebar{display:none}.layout{display:block}.hero{background:#15283c!important;print-color-adjust:exact}.section-card{break-inside:avoid}}
+</style><style>#goals .goals{align-items:start}.goal-expand{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}.goal-expand summary{cursor:pointer;color:var(--cat);font-size:13px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.goal-expand summary::-webkit-details-marker{display:none}.goal-expand summary:after{content:"\25BC";font-size:12px;transition:transform .15s}.goal-expand[open] summary:after{transform:rotate(180deg)}.goal-expand summary:focus-visible{outline:2px solid var(--cat);outline-offset:4px}.goal-option{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.goal-option:last-child{border-bottom:0;padding-bottom:0}.goal-option a{font-weight:700;color:var(--cat)}.goal-option small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.brand{margin-bottom:16px}</style><style>.goal.acquisition,.category.acquisition{border-left:5px solid #7950a2}.goal.acquisition .num{color:#7950a2}.category.acquisition .event{border-left:3px solid #b49ad1}.category.acquisition .road article b{color:#7950a2}</style></head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="hero-grid">
+<div>
+<div class="brand"><div><strong>GARDNER STRATEGIC TECHNOLOGIES</strong><small>BUSINESS DEVELOPMENT / 2027</small></div></div><div class="eyebrow">GST · Hampton Roads · 2027</div>
+<h1>Hampton Roads Networking Game Plan</h1>
+<p>
+            A GST business development plan to build lasting relationships in Hampton Roads —
+            especially with veteran business owners, government contractors, local leaders, and potential teaming partners.
+          </p>
+<p>
+<strong>Big picture:</strong> become a familiar face in the right circles over time, not just attend random events.
+          </p>
+</div>
+<div class="hero-cards">
+<div class="metric">
+<div class="k">1–2</div>
+<div class="label">Golf tournaments this year</div>
+</div>
+<div class="metric">
+<div class="k">3–4</div>
+<div class="label">Industry networking events</div>
+</div>
+<div class="metric">
+<div class="k">2</div>
+<div class="label">Core organizations to plug into</div>
+</div>
+<div class="metric gala"><div class="k">2</div><div class="label">Evening galas together</div></div></div>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<div class="panel nav">
+<h3>Quick Navigation</h3><a href="#roadmap">01 · Start here / roadmap</a>
+<a class="goals" href="#goals">02 · Goals</a>
+<a class="organizations" href="#organizations">03 · Organizations</a>
+<a class="industry" href="#industry">04 · Industry Events</a>
+<a class="golf" href="#golf">05 · Golf Tournaments</a><a class="golf" href="#partnership">31Heroes Partnership</a>
+<a class="galas" href="#galas">06 · Galas &amp; Social Events</a>
+<a class="plans" href="#plans">07 · Plan Options</a>
+<a class="checklist" href="#checklist">08 · Decision Checklist</a>
+<a class="starter" href="#starter">09 · Recommended Starter Plan</a>
+<a href="#acquisition" style="color:#7950a2">Owner &amp; acquisition networking</a></div>
+<div class="panel" style="margin-top:14px;">
+<h3>Recommended Focus</h3>
+<div class="small">
+<strong>Base network:</strong> TASC + NVSBC; AFCEA secondary<br/><br/>
+<strong>Best first golf event:</strong> 31Heroes<br/><br/>
+<strong>Best shared events:</strong> charity galas and evening receptions
+          </div>
+</div>
+</aside>
+<main class="content">
+<section class="section-card" id="roadmap"><div class="section-title"><h2>Start here: the 2027 roadmap</h2></div><p class="sub">Four steps, in order. Build relationships first, then decide where GST should invest.</p><div class="road"><article><b>01 / NOW – JANUARY</b><h3>Lay the groundwork</h3><p>Chris connects with TASC and NVSBC; seek introductions through existing regional contacts. Refresh GST's capability statement.</p><label><input aria-label="Groundwork complete" type="checkbox"/> Complete groundwork</label></article><article><b>02 / JANUARY – MAY</b><h3>Show up in industry</h3><p>Chris attends 1–2 industry or owner events. Prioritize TASC, NVSBC, VSRA and ACG 757; combine events on the same trip where possible.</p><label><input aria-label="First industry event complete" type="checkbox"/> Attend first event</label></article><article><b>03 / JUNE – OCTOBER</b><h3>Deepen relationships</h3><p>Attend the NSOF gala together if dates work. Chris selects one golf tournament with a warm introduction; add a second only if worthwhile.</p><label><input aria-label="Charity event selected" type="checkbox"/> Select charity events</label></article><article><b>04 / OCTOBER – DECEMBER</b><h3>Build continuity</h3><p>Choose a second evening gala together, finish the industry-event target, and reconnect with promising contacts. Decide which memberships to renew.</p><label><input aria-label="Year end review complete" type="checkbox"/> Review year-end progress</label></article></div><p class="small">After each event: record contacts, send a personal follow-up within 2 business days, and arrange a relevant follow-up conversation. Charity support should never be linked to procurement decisions.</p><div class="legend"><span class="industry">Blue / industry</span><span class="golf">Green / golf</span><span class="gala">Gold / galas</span><span class="action">Slate / planning</span><span style="background:#f2eafa;color:#694299">Purple / acquisition</span></div></section><section class="section-card" id="goals">
+<div class="section-title">
+<h2>2027 Goals</h2>
+<span class="pill">Relationship-building first</span>
+</div>
+<p class="sub">Chris leads daytime industry events, memberships and golf. His spouse supports planning and joins selected evening galas without taking time away from her own job.</p>
+<div class="goals">
+<div class="goal golf">
+<div class="num">1–2</div>
+<div class="txt">charity golf tournaments</div>
+<details class="goal-expand"><summary>View options</summary><div class="goal-option"><a href="https://hamptonroads.asymca.org/hero-golf-tournament/" rel="noopener noreferrer" target="_blank">ASYMCA Hero Golf Tournament</a><small>September watch window; 2026: Sep 17</small></div><div class="goal-option"><a href="https://www.vbvetsgiveback.org/golftournament" rel="noopener noreferrer" target="_blank">VB Veterans Give Back</a><small>October watch window; 2026: Oct 23; $100/player</small></div><div class="goal-option"><a href="https://www.31heroes.org/event/6th-annual-31heroes-golf-tournament/" rel="noopener noreferrer" target="_blank">31Heroes Annual Golf Tournament</a><small>Sep 10, 2027 — published</small></div></details></div><div class="goal gala"><div class="num">2</div><div class="txt">evening charity galas together</div><details class="goal-expand"><summary>View options</summary><div class="goal-option"><a href="https://propellerclubnorfolk.wildapricot.org/events" rel="noopener noreferrer" target="_blank">Propeller Club Valentine’s Ball</a><small>Feb 13 — published</small></div><div class="goal-option"><a href="https://www.virginiashiprepair.org/" rel="noopener noreferrer" target="_blank">VSRF Admirals Night</a><small>Feb 27 — listed; verify details</small></div><div class="goal-option"><a href="https://www.nsof.org/benefit-gala" rel="noopener noreferrer" target="_blank">NSOF Benefit Gala</a><small>June watch window; 2026: Jun 6; $150/person</small></div><div class="goal-option"><a href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Raise the Shield</a><small>November watch window; 2027 date TBD</small></div></details></div>
+<div class="goal industry">
+<div class="num">3–4</div>
+<div class="txt">industry / owner networking events (combined)</div>
+<details class="goal-expand"><summary>View options</summary><div class="goal-option"><a href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA January luncheon</a><small>Jan 12, 2027 - previously published</small></div><div class="goal-option"><a href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA February luncheon</a><small>Feb 9, 2027 — published</small></div><div class="goal-option"><a href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">SAME Small Business Outreach &amp; Industry Day</a><small>Feb 22–24, 2027 — published</small></div><div class="goal-option"><a href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">Tidewater Integrated Combat Symposium</a><small>May 3-5, 2027 - previously listed; verify</small></div><div class="goal-option"><a href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">Maritime Operations &amp; Information Warfare Summit</a><small>May 18–20, 2027 — published</small></div><div class="goal-option"><a href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">TASC networking events</a><small>2027 dates vary; check calendar</small></div><div class="goal-option"><a href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">NVSBC Hampton Roads engagement events</a><small>2027 dates TBD; recurring</small></div><div class="goal-option"><a href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Neptune Shield</a><small>2027 dates TBD</small></div><div class="goal-option"><a href="https://www.afcea.org/events" rel="noopener noreferrer" target="_blank">AFCEA March, April and June luncheons</a><small>Mar 9, Apr 13, Jun 8 — published</small></div><div class="goal-option"><a href="https://www.odu.edu/maritime" rel="noopener noreferrer" target="_blank">ODU Maritime Conference</a><small>Feb 22 — published</small></div><div class="goal-option"><a href="https://www.navalengineers.org/Symposia" rel="noopener noreferrer" target="_blank">ASNE MegaRust</a><small>Jun 7–9 — published</small></div><div class="goal-option"><a href="https://www.virginiashiprepair.org/" rel="noopener noreferrer" target="_blank">VSRA membership luncheons</a><small>Monthly; check dates</small></div></details></div>
+<div class="goal industry">
+<div class="num">2</div>
+<div class="txt">active memberships / recurring organizations</div>
+<details class="goal-expand"><summary>View options</summary><div class="goal-option"><a href="https://www.tasc-tgic.org/" rel="noopener noreferrer" target="_blank">TASC</a><small>First priority; explore now</small></div><div class="goal-option"><a href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">NVSBC</a><small>First priority; explore now</small></div><div class="goal-option"><a href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA</a><small>Secondary; attend before joining</small></div><div class="goal-option"><a href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Neptune Shield</a><small>Explore in 2027</small></div></details></div>
+<div class="goal action">
+<div class="num">15–20</div>
+<div class="txt">meaningful new contacts</div>
+<details class="goal-expand"><summary>View action steps</summary><div class="goal-option"><strong>At each event</strong><small>Aim for 2-3 meaningful conversations; record names and companies</small></div></details></div>
+<div class="goal action">
+<div class="num">3–5</div>
+<div class="txt">follow-up conversations</div>
+<details class="goal-expand"><summary>View action steps</summary><div class="goal-option"><strong>Within two business days</strong><small>Send personal follow-up; aim for 3-5 substantive conversations during 2027</small></div></details></div>
+<div class="goal action">
+<div class="num">1–2</div>
+<div class="txt">potential teaming / referral relationships</div>
+<details class="goal-expand"><summary>View action steps</summary><div class="goal-option"><strong>After follow-up</strong><small>Identify complementary capabilities and pursue 1-2 appropriate teaming or referral discussions</small></div></details></div>
+<div class="goal acquisition"><div class="num">3–5</div><div class="txt">owner introductions (within existing events)</div><details class="goal-expand"><summary>View options</summary><div class="goal-option"><a href="https://www.acg.org/757-network" rel="noopener noreferrer" target="_blank">ACG 757</a><small>Recurring; 2027 dates TBD</small></div><div class="goal-option"><a href="https://www.virginiashiprepair.org/OrganizationInformation.aspx" rel="noopener noreferrer" target="_blank">Virginia Ship Repair Association</a><small>Monthly meetings; $250 application plus dues</small></div><div class="goal-option"><a href="https://eoseva.org/" rel="noopener noreferrer" target="_blank">EO Southeast Virginia</a><small>Jan 19 pricing event listed; eligibility applies</small></div><div class="goal-option"><a href="https://network.squarespace.com/757-network" rel="noopener noreferrer" target="_blank">757 NETWORK</a><small>Recurring; invitation only</small></div><div class="goal-option"><a href="https://propellerclubnorfolk.wildapricot.org/events" rel="noopener noreferrer" target="_blank">Propeller Club Norfolk</a><small>Recurring</small></div><div class="goal-option"><a href="https://vamaritime.com/" rel="noopener noreferrer" target="_blank">Virginia Maritime Association</a><small>Recurring</small></div><div class="goal-option"><a href="https://hrchamber.com/programs/small-business/" rel="noopener noreferrer" target="_blank">Chamber small business program</a><small>Recurring</small></div><div class="goal-option"><a href="https://hrchamber.com/programs/small-business/small-business-of-the-year/" rel="noopener noreferrer" target="_blank">Small Business of the Year Awards</a><small>2027 date TBD</small></div></details></div></div><p class="small">Tap the arrow on any goal to reveal options. Dates are from the prior research; watch windows and historical 2026 dates are not confirmed 2027 dates. Recheck official calendars before booking.</p>
+<div class="strategy-list">
+<div class="mini">
+<strong>Why golf still matters</strong>
+              Longer, lower-pressure conversations can be better than trying to “work a room” at a crowded dinner.
+            </div>
+<div class="mini">
+<strong>Why galas matter too</strong>
+              They’re strong for visibility, attending together, and building recognition among local leaders and sponsors.
+            </div>
+<div class="mini">
+<strong>Best first moves</strong>
+              Start with a mix of comfortable and stretch opportunities — not only high-pressure solo events.
+            </div>
+<div class="mini">
+<strong>How to judge events</strong>
+              Prioritize events where the sponsor base, attendee base, and format actually match GST’s goals.
+            </div>
+</div>
+</section>
+<section class="section-card" id="organizations">
+<div class="section-title">
+<h2>Priority Organizations</h2>
+<span class="pill">Start here</span>
+</div>
+<p class="sub">
+            These are the best recurring ecosystems for GST to plug into. If you only choose a few to follow consistently, start with these.
+          </p>
+<div class="cards">
+<div class="org">
+<span class="tag">Highest priority</span>
+<h4>TASC</h4>
+<p><strong>Tidewater Association of Service Contractors</strong> — likely the strongest core government-contracting network in Hampton Roads.</p>
+<p><strong>Best use:</strong> recurring events calendar, contractor relationships, local industry visibility.</p>
+<div class="links">
+<a class="btn primary" href="https://www.tasc-tgic.org/" rel="noopener noreferrer" target="_blank">Organization</a>
+<a class="btn" href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">Events</a>
+</div>
+</div>
+<div class="org">
+<span class="tag">Highest priority</span>
+<h4>AFCEA Hampton Roads</h4>
+<p>Defense / technology / government connector with recurring luncheons and networking opportunities.</p>
+<p><strong>Best use:</strong> luncheons, chapter events, defense-tech community, steady exposure.</p>
+<div class="links">
+<a class="btn primary" href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">Chapter Site</a>
+</div>
+</div>
+<div class="org">
+<span class="tag">Very strong fit</span>
+<h4>NVSBC</h4>
+<p><strong>National Veteran Small Business Coalition</strong> — especially relevant for veteran-owned federal contractors.</p>
+<p><strong>Best use:</strong> Hampton Roads engagement events, training + meal + networking, veteran-business credibility.</p>
+<div class="links">
+<a class="btn primary" href="https://nvsbc.org/events/" rel="noopener noreferrer" target="_blank">National Events</a>
+<a class="btn" href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">Hampton Roads Page</a>
+</div>
+</div>
+<div class="org">
+<span class="tag">Strategic / longer-term</span>
+<h4>Neptune Shield</h4>
+<p>Virginia Beach defense and maritime innovation hub connecting entrepreneurs, veterans, industry, and government stakeholders.</p>
+<p><strong>Best use:</strong> strategic long-term relationship-building in the VB innovation / defense community.</p>
+<div class="links">
+<a class="btn primary" href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Organization</a>
+</div>
+</div>
+<div class="org">
+<span class="tag">Optional broader network</span>
+<h4>Hampton Roads Chamber</h4>
+<p>Broader local business visibility. Useful, but not as directly on-point as the groups above.</p>
+<p><strong>Best use:</strong> general business relationships and regional visibility.</p>
+<div class="links">
+<a class="btn primary" href="https://business.hrchamber.com/" rel="noopener noreferrer" target="_blank">Chamber Directory / Calendar</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section-card category industry" id="industry">
+<div class="section-title">
+<h2>Best Industry Networking Events</h2>
+<span class="pill">High-value, repeatable</span>
+</div>
+<div class="event-grid">
+<div class="event">
+<div class="event-header">
+<h4>TASC / AFCEA Joint Industry Events</h4>
+<span class="badge b-industry">Industry event</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Why it works:</strong> crossover room with contractors, defense pros, and local leaders</span>
+</div>
+<ul>
+<li>Excellent opportunities for Chris to build industry visibility.</li>
+<li>Useful for meeting several overlapping communities at once.</li>
+<li>Great first-step format before going deeper into organization-specific events.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">TASC Events</a>
+</div>
+</div>
+<div class="event">
+<div class="event-header">
+<h4>AFCEA Hampton Roads Luncheons</h4>
+<span class="badge b-industry">Industry event</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Why it works:</strong> recurring exposure in a defense-heavy room</span>
+</div>
+<ul>
+<li>Strong cadence for becoming a familiar face.</li>
+<li>Good format for targeted, repeat attendance.</li>
+<li>Useful if you want an easier “industry first” rhythm than only charity events.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA Hampton Roads</a>
+</div>
+</div>
+<div class="event">
+<div class="event-header">
+<h4>NVSBC Hampton Roads Engagement Events</h4>
+<span class="badge b-industry">Industry event</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Why it works:</strong> veteran-business and federal-contracting alignment</span>
+</div>
+<ul>
+<li>Especially strong fit given GST’s SDVOSB angle.</li>
+<li>Structured format: meal, training, and networking.</li>
+<li>Likely one of the most directly relevant rooms for Chris.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">Hampton Roads Page</a>
+<a class="btn" href="https://nvsbc.org/events/" rel="noopener noreferrer" target="_blank">All NVSBC Events</a>
+</div>
+</div>
+<div class="event">
+<div class="event-header">
+<h4>Neptune Shield Events / Membership Opportunities</h4>
+<span class="badge b-industry">Strategic</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Why it works:</strong> Virginia Beach defense / innovation ecosystem</span>
+</div>
+<ul>
+<li>May not be the first event to attend, but strategically valuable.</li>
+<li>Interesting longer-term community if GST wants a stronger local VB identity.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Neptune Shield</a>
+</div>
+</div>
+</div>
+<h3>Expanded research · November 2026</h3><div class="event-grid"><article class="event"><h4>AFCEA March, April and June luncheons</h4><p class="small"><strong>Mar 9, Apr 13, Jun 8 — published</strong></p><p>Recurring defense networking in Norfolk.</p><a class="btn primary" href="https://www.afcea.org/events" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>ODU Maritime Conference</h4><p class="small"><strong>Feb 22 — published</strong></p><p>Overlaps SAME; maritime industry connections.</p><a class="btn primary" href="https://www.odu.edu/maritime" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>ASNE MegaRust</h4><p class="small"><strong>Jun 7–9 — published</strong></p><p>Naval corrosion and coatings; especially relevant to Chris.</p><a class="btn primary" href="https://www.navalengineers.org/Symposia" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>VSRA membership luncheons</h4><p class="small"><strong>Monthly; check dates</strong></p><p>Ship repair owners and contractors; inquire about guest access.</p><a class="btn primary" href="https://www.virginiashiprepair.org/" rel="noopener noreferrer" target="_blank">Official information</a></article></div></section>
+<section class="section-card category golf" id="golf">
+<div class="section-title">
+<h2>Golf Tournaments</h2>
+<span class="pill">1–2 this year</span>
+</div><p class="small">2027 dates are not confirmed here; months reflect previous editions or expected annual timing. Verify dates before booking travel.</p>
+<p class="sub">Golf should stay in the mix — just not overload the year. One or two targeted events is the right level.</p>
+<div class="event-grid">
+<div class="event">
+<div class="event-header">
+<h4>VB Veterans Give Back Charity Golf Tournament</h4>
+<span class="badge b-golf">Golf</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Fit:</strong> approachable first tournament</span>
+<span><strong>Timing:</strong> October</span>
+</div>
+<ul>
+<li>Veteran-led and local — a good “starter” golf event.</li>
+<li>Feels more approachable than some larger polished corporate tournaments.</li>
+<li>Best pick if you only do one golf event this year.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://www.vbvetsgiveback.org/golftournament" rel="noopener noreferrer" target="_blank">Golf Tournament Page</a>
+</div>
+</div>
+<div class="event">
+<div class="event-header">
+<h4>Armed Services YMCA – Be Somebody’s Hero Golf Tournament</h4>
+<span class="badge b-golf">Golf</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> Chris</span>
+<span><strong>Fit:</strong> strong military connection</span>
+<span><strong>Timing:</strong> September</span>
+</div>
+<ul>
+<li>Strong mission and sponsor visibility.</li>
+<li>Alternative or second golf option, depending on timing and introductions.</li>
+<li>Probably best with a warm introduction or known foursome.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://hamptonroads.asymca.org/hero-golf-tournament/" rel="noopener noreferrer" target="_blank">Hero Golf Tournament</a>
+</div>
+</div>
+</div>
+<h3>Expanded research · November 2026</h3><div class="event-grid"><article class="event"><h4>31Heroes Annual Golf Tournament</h4><p class="small"><strong>Sep 10, 2027 — published</strong></p><p>Cypress Point; veteran charity, dinner reception.</p><a class="btn primary" href="https://www.31heroes.org/event/6th-annual-31heroes-golf-tournament/" rel="noopener noreferrer" target="_blank">Official information</a></article></div></section>
+<section class="section-card category gala" id="galas">
+<div class="section-title">
+<h2>Galas &amp; Shared Social Events</h2>
+<span class="pill">Good visibility together</span>
+</div><p class="small">2027 dates are not confirmed here; months reflect previous editions or expected annual timing. Verify dates before booking travel.</p>
+<p class="sub">
+            Galas are the primary events to attend together, outside normal work hours. They’re especially useful for
+            building recognition, and meeting sponsor communities.
+          </p>
+<div class="event-grid">
+
+
+
+
+<div class="event">
+<div class="event-header">
+<h4>Navy Special Operations Foundation Annual Benefit Gala</h4>
+<span class="badge b-gala">Gala</span>
+</div>
+<div class="meta">
+<span><strong>Best for:</strong> both of you</span>
+<span><strong>Fit:</strong> high-value military / defense-adjacent gala</span>
+<span><strong>Timing:</strong> June</span>
+</div>
+<ul>
+<li>Probably the strongest gala fit from a defense / military relationship standpoint.</li>
+<li>Great visibility event if you want to support a mission that aligns well with Chris’s background.</li>
+<li>Strong candidate for an annual “together” event.</li>
+</ul>
+<div class="links">
+<a class="btn primary" href="https://www.nsof.org/benefit-gala" rel="noopener noreferrer" target="_blank">Benefit Gala</a>
+<a class="btn" href="https://www.nsof.org/copy-of-athlete-ambassador" rel="noopener noreferrer" target="_blank">Partnerships &amp; Sponsorship</a>
+</div>
+</div></div>
+<h3>Expanded research · November 2026</h3><div class="event-grid"><article class="event"><h4>Propeller Club Valentine’s Ball</h4><p class="small"><strong>Feb 13 — published</strong></p><p>Top new pick: Collins Machine Works and Crofton sponsor connections.</p><a class="btn primary" href="https://propellerclubnorfolk.wildapricot.org/events" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>VSRF Admirals Night</h4><p class="small"><strong>Feb 27 — listed; verify details</strong></p><p>Ship repair foundation event.</p><a class="btn primary" href="https://www.virginiashiprepair.org/" rel="noopener noreferrer" target="_blank">Official information</a></article></div></section>
+<section class="section-card category acquisition" id="acquisition"><div class="section-title"><h2>Owner &amp; acquisition networking</h2></div><p class="sub">Groups and events where Chris can meet established contractor owners and deal-connected business leaders. No acquisition-process guidance; attendance and membership are the focus.</p><div class="event-grid"><article class="event"><h4>ACG 757</h4><p class="small"><strong>Recurring; 2027 dates TBD</strong></p><p>Priority 1: owner, investor and M&amp;A professional networking; attend a local luncheon or deal-focused event.</p><a class="btn primary" href="https://www.acg.org/757-network" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>Virginia Ship Repair Association</h4><p class="small"><strong>Monthly meetings; $250 application plus dues</strong></p><p>Priority 1: established maritime and industrial contractors; attend a membership luncheon or committee event.</p><a class="btn primary" href="https://www.virginiashiprepair.org/OrganizationInformation.aspx" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>757 NETWORK</h4><p class="small"><strong>Recurring; invitation only</strong></p><p>Invitation-only executive lunches; a good fit for introductions through your local friend.</p><a class="btn primary" href="https://network.squarespace.com/757-network" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>EO Southeast Virginia</h4><p class="small"><strong>Jan 19 pricing event listed; eligibility applies</strong></p><p>Owner peer network; consider membership if eligible.</p><a class="btn primary" href="https://eoseva.org/" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>Propeller Club Norfolk</h4><p class="small"><strong>Recurring</strong></p><p>Maritime business community and charity events.</p><a class="btn primary" href="https://propellerclubnorfolk.wildapricot.org/events" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>Virginia Maritime Association</h4><p class="small"><strong>Recurring</strong></p><p>Industrial, port and supply chain relationships.</p><a class="btn primary" href="https://vamaritime.com/" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>Chamber small business program</h4><p class="small"><strong>Recurring</strong></p><p>Meet local owners; review annual award finalists.</p><a class="btn primary" href="https://hrchamber.com/programs/small-business/" rel="noopener noreferrer" target="_blank">Official information</a></article><article class="event"><h4>Small Business of the Year Awards</h4><p class="small"><strong>2027 date TBD</strong></p><p>Attend the awards event to meet established local small-business owners.</p><a class="btn primary" href="https://hrchamber.com/programs/small-business/small-business-of-the-year/" rel="noopener noreferrer" target="_blank">Official information</a></article></div></section><section class="section-card" id="plans">
+<div class="section-title">
+<h2>Plan Options</h2>
+<span class="pill">Choose a level</span>
+</div>
+<div class="plan-columns">
+<div class="plan">
+<h4>Option A — Lean but Intentional</h4>
+<div class="headline">Best if you want a realistic rhythm without overcommitting.</div>
+<ul>
+<li>1 golf tournament</li>
+<li>3 industry / owner networking events (combined)</li>
+<li>1–2 evening charity galas together</li>
+<li>Follow 2–3 core organizations consistently</li>
+</ul>
+<p>Suggested mix: one TASC or NVSBC event, one VSRA or SAME event, one ACG 757 event, one golf tournament and one or two mission-aligned evening events.</p>
+</div>
+<div class="plan">
+<h4>Option B — Moderate Push</h4>
+<div class="headline">Best if you want to be more proactive but still strategic.</div>
+<ul>
+<li>2 golf tournaments</li>
+<li>4 industry / owner networking events (combined)</li>
+<li>2 evening charity galas together</li>
+<li>Begin deeper involvement with 2 organizations</li>
+</ul>
+<p>Suggested mix: one TASC or NVSBC event, one VSRA or SAME event, one ACG 757 event, one golf tournament and one or two mission-aligned evening events.</p>
+</div>
+</div>
+</section>
+<section class="section-card" id="checklist">
+<div class="section-title">
+<h2>Decision Checklist for You + Chris</h2>
+<span class="pill">Use this together</span>
+</div>
+<div class="checklist">
+<div class="check">
+<h4>Organizations to Follow</h4>
+<ul>
+<li><input aria-label="Select TASC" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://www.tasc-tgic.org/" rel="noopener noreferrer" target="_blank">TASC</a></span></li>
+<li><input aria-label="Select AFCEA Hampton Roads" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA Hampton Roads</a></span></li>
+<li><input aria-label="Select NVSBC Hampton Roads" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">NVSBC Hampton Roads</a></span></li>
+<li><input aria-label="Select Neptune Shield" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://neptuneshield.com/" rel="noopener noreferrer" target="_blank">Neptune Shield</a></span></li>
+<li><input aria-label="Select ACG 757" style="width:18px;height:18px;accent-color:#245f93" type="checkbox"/><span><a href="https://www.acg.org/757-network">ACG 757</a></span></li><li><input aria-label="Select VSRA" style="width:18px;height:18px;accent-color:#245f93" type="checkbox"/><span><a href="https://www.virginiashiprepair.org/">VSRA</a></span></li></ul>
+</div>
+<div class="check">
+<h4>Event Mix</h4>
+<ul>
+<li><input aria-label="Select 1 golf tournament" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>1 golf tournament</span></li>
+<li><input aria-label="Select 2 golf tournaments" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>2 golf tournaments</span></li>
+<li><input aria-label="Select 3 industry networking events" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>3 industry networking events</span></li>
+<li><input aria-label="Select 4 industry networking events" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>4 industry networking events</span></li>
+<li><input aria-label="Select 1 gala together" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>1 gala together</span></li>
+<li><input aria-label="Select 2 evening charity galas together" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>2 evening charity galas together</span></li>
+</ul>
+</div>
+<div class="check">
+<h4>Best Candidate Events</h4>
+<ul>
+<li><input aria-label="Select VB Veterans Give Back Golf Tournament" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://www.vbvetsgiveback.org/golftournament" rel="noopener noreferrer" target="_blank">VB Veterans Give Back Golf Tournament</a></span></li>
+<li><input aria-label="Select ASYMCA Hero Golf Tournament" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://hamptonroads.asymca.org/hero-golf-tournament/" rel="noopener noreferrer" target="_blank">ASYMCA Hero Golf Tournament</a></span></li>
+<li><input aria-label="Select TASC events" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://www.tasc-tgic.org/events" rel="noopener noreferrer" target="_blank">TASC events</a></span></li>
+<li><input aria-label="Select AFCEA events" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://hamptonroads.afceachapters.org/" rel="noopener noreferrer" target="_blank">AFCEA events</a></span></li>
+<li><input aria-label="Select NVSBC Hampton Roads events" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span><a href="https://nvsbc.org/local-events/hampton-roads/" rel="noopener noreferrer" target="_blank">NVSBC Hampton Roads events</a></span></li>
+<li><input aria-label="Select NSOF Benefit Gala" type="checkbox"/><span><a href="https://www.nsof.org/benefit-gala" rel="noopener" target="_blank">NSOF Benefit Gala</a></span></li></ul>
+</div>
+<div class="check">
+<h4>Relationship Goals</h4>
+<ul>
+<li><input aria-label="Select Meet 15–20 new people" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>Meet 15–20 new people</span></li>
+<li><input aria-label="Select Identify 3–5 people worth following up with" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>Identify 3–5 people worth following up with</span></li>
+<li><input aria-label="Select Get 1–2 introductions to potential teaming partners" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>Get 1–2 introductions to potential teaming partners</span></li>
+<li><input aria-label="Select Choose 2 recurring communities to stay involved with" style="width:18px;height:18px;flex:0 0 18px;accent-color:#245f93" type="checkbox"/><span>Choose 2 recurring communities to stay involved with</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section-card" id="partnership"><div class="section-title"><h2>31Heroes: Community Partnership</h2></div><p class="sub">Priority opportunity connecting veteran support and endurance sports.</p><div class="event-grid"><article class="event"><h4>31 Miles for 31Heroes</h4><p class="small">August 2027 watch window; exact dates and format to verify.</p><p>Explore participation and sponsorship through GST and Crush Endurance, and possible outreach to local running organizations. No partnerships or sponsorships are committed.</p><a class="btn primary" href="https://www.31heroes.org/" target="_blank" rel="noopener noreferrer">Official 31Heroes website</a></article><article class="event"><h4>31Heroes Annual Golf Tournament</h4><p class="small">September 10, 2027 — previously listed; verify before booking.</p><p>First-choice golf opportunity. Explore participation and sponsorship directly with the organizer.</p><a class="btn primary" href="https://www.31heroes.org/event/6th-annual-31heroes-golf-tournament/" target="_blank" rel="noopener noreferrer">Tournament details</a></article></div></section><section class="section-card starter" id="starter">
+<div class="section-title">
+<h2>Recommended Starter Plan</h2>
+<span class="pill">My best current recommendation</span>
+</div>
+<ul><li>Core organizations: TASC and NVSBC; compare VSRA and ACG 757 for owner networking.</li><li>Industry and owner events: choose 3–4 total, prioritizing SAME, an NVSBC or TASC event, VSRA or MegaRust, and an ACG 757 event.</li><li>Golf: prioritize 31Heroes; ASYMCA Hero Golf and VB Veterans Give Back are alternatives. A second tournament is optional.</li><li>Evening events together: prioritize the NSOF Gala and Propeller Club Valentine’s Ball or VSRF Admirals Night. Raise the Shield is a backup watch-list event.</li></ul>
+<div class="footer-note">
+<strong>Ideal feel for the year:</strong> enough activity to build traction, but not so much that it becomes random or exhausting.
+          </div>
+<div class="disclosure">Research snapshot: November 24, 2026. Dates carried forward from previous research; watch windows are not confirmed dates. Rankings are recommendations, not commitments. Membership eligibility and event details should be verified with organizers.</div>
+</section>
+</main>
+</div>
+</div>
+<script>document.querySelectorAll('input[type=checkbox]').forEach((x,i)=>{let k='gst2027-v3-'+i;try{x.checked=localStorage.getItem(k)==='1'}catch(e){}x.addEventListener('change',()=>{try{localStorage.setItem(k,x.checked?'1':'0')}catch(e){}})});</script></body>
+</html>
